@@ -31,7 +31,7 @@ DROP PROCEDURE find_sum
 DELIMITER //
 CREATE PROCEDURE find_max()
 BEGIN
-  SELECT MAX(products.price) AS ``
+  SELECT MAX(products.price) AS `Максимальная цена`
   FROM products 
   LEFT JOIN marked_units ON marked_units.GTIN = products.GTIN
   INNER JOIN sales ON sales.Marking_code = marked_units.Marking_code;
