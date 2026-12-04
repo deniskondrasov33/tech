@@ -89,18 +89,7 @@ CALL purchase_history(1);
 DROP PROCEDURE purchase_history;
 
 
-DELIMITER //
-CREATE FUNCTION sum_pos (target_date DATE) RETURNS INT
-BEGIN
-  DECLARE all_pos INT;
-  SELECT COUNT(*) INTO all_pos FROM sales s
-  WHERE s.date = target_date
-  RETURN all_pos as `Число про даж в дату` 
-END
-//
-DELIMITER ;
-SELECT sum_pos( ;
-DROP
+
 
 -- Число продаж в дату (функция)
 ALTER TABLE `sales` CHANGE `date_and_time` `date` DATE NULL DEFAULT NULL;
@@ -140,7 +129,7 @@ END
 DELIMITER ;
 SELECT sum_prod_by_id(1, 10);
 
--- сохранненгие исории измений в таблице в другую таблицу
+-- сохранение истории изменений в таблице в другую таблицу
 CREATE TABLE history(
     num INT PRIMARY KEY AUTO_INCREMENT,
     type VARCHAR(255)
